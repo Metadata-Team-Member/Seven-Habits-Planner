@@ -63,7 +63,7 @@ test("normalizeApiPlan validates and normalises AI responses", () => {
 
 test("SVG diagrams render cleanly with active quadrant and progress", () => {
   const m = renderQuadrantMatrixSvg("Q1");
-  assert.match(m, /YOUR FOCUS/);
+  assert.match(m, /ACTIVE/);
   assert.match(m, /Q1 · NECESSITY/);
 
   const c = renderCirclesSvg(3, 2);

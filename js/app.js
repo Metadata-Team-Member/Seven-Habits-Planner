@@ -1,5 +1,5 @@
 import { generateLocalPlan, normalizeApiPlan } from "./localEngine.js?v=1";
-import { renderContinuumSvg, renderQuadrantMatrixSvg, renderCirclesSvg } from "./diagrams.js?v=1";
+import { renderContinuumSvg, renderQuadrantMatrixSvg, renderCirclesSvg } from "./diagrams.js?v=2";
 
 const els = {
   modeAi: document.getElementById("mode-ai"),

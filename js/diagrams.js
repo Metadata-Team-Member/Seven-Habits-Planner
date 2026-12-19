@@ -22,7 +22,7 @@ export function renderContinuumSvg(doneSet = new Set()) {
 
       <!-- Private Victory -->
       <rect x="14" y="14" width="276" height="90" rx="10" fill="#141d34" stroke="#63d2c6" stroke-width="1.8" />
-      <text x="30" y="38" fill="#63d2c6" font-size="13" font-weight="700" font-family="system-ui, sans-serif">● HABITS 1–3 · PRIVATE VICTORY</text>
+      <text x="30" y="38" fill="#63d2c6" font-size="11.5" font-weight="700" font-family="system-ui, sans-serif">● PRIVATE VICTORY · 1–3</text>
       <text x="30" y="59" fill="#eef3fb" font-size="14" font-weight="700" font-family="system-ui, sans-serif">Personal Clarity &amp; Self-Leadership</text>
       <text x="30" y="80" fill="#a6b7d4" font-size="12" font-family="system-ui, sans-serif">Proactive · End in Mind · First Things First</text>
       <rect x="226" y="22" width="52" height="22" rx="11" fill="#0c1222" stroke="#63d2c6" stroke-opacity="0.55" />
@@ -34,7 +34,7 @@ export function renderContinuumSvg(doneSet = new Set()) {
 
       <!-- Public Victory -->
       <rect x="346" y="14" width="276" height="90" rx="10" fill="#141d34" stroke="#f2a93b" stroke-width="1.8" />
-      <text x="362" y="38" fill="#f2a93b" font-size="13" font-weight="700" font-family="system-ui, sans-serif">▲ HABITS 4–6 · PUBLIC VICTORY</text>
+      <text x="362" y="38" fill="#f2a93b" font-size="11.5" font-weight="700" font-family="system-ui, sans-serif">▲ PUBLIC VICTORY · 4–6</text>
       <text x="362" y="59" fill="#eef3fb" font-size="14" font-weight="700" font-family="system-ui, sans-serif">Working Effectively With Others</text>
       <text x="362" y="80" fill="#a6b7d4" font-size="12" font-family="system-ui, sans-serif">Win-Win · Seek to Understand · Synergize</text>
       <rect x="558" y="22" width="52" height="22" rx="11" fill="#0c1222" stroke="#f2a93b" stroke-opacity="0.55" />
@@ -46,7 +46,7 @@ export function renderContinuumSvg(doneSet = new Set()) {
 
       <!-- Renewal -->
       <rect x="678" y="14" width="228" height="90" rx="10" fill="#141d34" stroke="#e88b5a" stroke-width="1.8" />
-      <text x="694" y="38" fill="#e88b5a" font-size="13" font-weight="700" font-family="system-ui, sans-serif">◆ HABIT 7 · RENEWAL</text>
+      <text x="694" y="38" fill="#e88b5a" font-size="11.5" font-weight="700" font-family="system-ui, sans-serif">◆ RENEWAL · HABIT 7</text>
       <text x="694" y="59" fill="#eef3fb" font-size="14" font-weight="700" font-family="system-ui, sans-serif">Sharpen the Saw</text>
       <text x="694" y="80" fill="#a6b7d4" font-size="12" font-family="system-ui, sans-serif">Sustainable energy &amp; learning</text>
       <rect x="842" y="22" width="52" height="22" rx="11" fill="#0c1222" stroke="#e88b5a" stroke-opacity="0.55" />
@@ -76,7 +76,7 @@ export function renderQuadrantMatrixSvg(activeId = "Q2") {
       id: "Q2",
       x: 274,
       y: 38,
-      title: "Q2 · EFFECTIVENESS",
+      title: "Q2 · EFFECTIVE",
       badge: "★ Important, Not Urgent",
       line1: "Planning, preparation,",
       line2: "relationships & prevention.",
@@ -111,8 +111,8 @@ export function renderQuadrantMatrixSvg(activeId = "Q2") {
       const stroke = isActive ? c.accent : "#2b3b5c";
       const strokeWidth = isActive ? "2.6" : "1.2";
       const pill = isActive
-        ? `<rect x="${c.x + 114}" y="${c.y + 8}" width="88" height="20" rx="10" fill="${c.accent}" />
-           <text x="${c.x + 158}" y="${c.y + 22}" text-anchor="middle" fill="#0b1324" font-size="10.5" font-weight="800" font-family="system-ui, sans-serif">● YOUR FOCUS</text>`
+        ? `<rect x="${c.x + 132}" y="${c.y + 9}" width="70" height="19" rx="9.5" fill="${c.accent}" />
+           <text x="${c.x + 167}" y="${c.y + 22}" text-anchor="middle" fill="#0b1324" font-size="10" font-weight="800" font-family="system-ui, sans-serif">● ACTIVE</text>`
         : "";
 
       return `
