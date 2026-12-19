@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="7 Habits Decision Planner">
+  <rect width="64" height="64" rx="14" fill="#0c1222"/>
+  <circle cx="32" cy="32" r="24" fill="none" stroke="#63d2c6" stroke-opacity="0.35" stroke-width="2.5" stroke-dasharray="4 3"/>
+  <circle cx="32" cy="32" r="15" fill="#141d34" stroke="#63d2c6" stroke-width="2.5"/>
+  <path d="M24 23h16l-8 19" fill="none" stroke="#f2a93b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="32" r="2.5" fill="#eef3fb"/>
+</svg>

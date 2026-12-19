@@ -1,0 +1,10 @@
+name = "proteastar-habits-ai"
+main = "index.js"
+compatibility_date = "2026-12-01"
+
+[ai]
+binding = "AI"
+
+routes = [
+  { pattern = "habits.proteastar.com/api/*", zone_name = "proteastar.com" }
+]

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The 7 Habits Decision Planner — Proteastar</title>
+  <meta name="description" content="Map any everyday work or life situation into a practical 7-step plan grounded in Stephen R. Covey's 7 Habits, with visual guides to Quadrants I–IV and the Circle of Influence.">
+  <meta name="robots" content="noai, noimageai">
+  <link rel="canonical" href="https://habits.proteastar.com/">
+  <meta name="theme-color" content="#0c1222">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:title" content="The 7 Habits Decision Planner">
+  <meta property="og:description" content="Turn an everyday decision, meeting, or challenge into a structured 7-step plan with visual Covey concept diagrams.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://habits.proteastar.com/">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/styles.css?v=1">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the planner</a>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <a class="home-link" href="https://home.proteastar.com/">
+          <span aria-hidden="true">←</span> All projects
+        </a>
+        <span class="kicker">Ideas &amp; Philosophy · Decision Tool</span>
+      </div>
+      <h1>The 7 Habits Decision Planner</h1>
+      <p class="lead">
+        A practical daily lens inspired by Stephen R. Covey's <em>The 7 Habits of Highly Effective People</em>.
+        Describe a meeting, deadline, or everyday decision and map out seven clear considerations — from personal clarity to teamwork and renewal.
+      </p>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="composer-card" aria-labelledby="composer-heading">
+      <div class="composer-head">
+        <h2 id="composer-heading" class="sr-only">Describe your situation</h2>
+        <div class="mode-switch" role="group" aria-label="Planning engine mode">
+          <button type="button" id="mode-ai" class="mode-btn is-active" aria-pressed="true">
+            <span class="mode-icon" aria-hidden="true">✦</span>
+            <span>AI Mode <small>(Cloudflare)</small></span>
+          </button>
+          <button type="button" id="mode-local" class="mode-btn" aria-pressed="false">
+            <span class="mode-icon" aria-hidden="true">🔒</span>
+            <span>Local Mode <small>(100% Private)</small></span>
+          </button>
+        </div>
+        <span id="mode-hint" class="mode-hint">Tailored AI plans via Cloudflare · falls back to Local Mode automatically</span>
+      </div>
+
+      <div class="prompt-row" role="search">
+        <label for="situation-input" class="sr-only">What decision, meeting, or situation are you thinking through?</label>
+        <textarea
+          id="situation-input"
+          class="prompt-input"
+          rows="2"
+          maxlength="600"
+          placeholder="What decision, meeting, or situation are you thinking through?"
+        ></textarea>
+        <button type="button" id="submit-btn" class="primary-btn">
+          <span class="btn-label">Map 7-Step Plan</span>
+          <span class="btn-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+
+      <p class="privacy-note">
+        <span aria-hidden="true">ⓘ</span>
+        Keep questions general — avoid confidential or personal details. Switch to <strong>Local Mode</strong> to keep everything 100% in your browser.
+      </p>
+
+      <div class="examples-block">
+        <span class="examples-label">Try an everyday example:</span>
+        <div class="chips" id="example-chips">
+          <button type="button" class="chip" data-prompt="I need to book a stakeholder meeting — what should I take into consideration?">
+            Stakeholder meeting
+          </button>
+          <button type="button" class="chip" data-prompt="I have too many urgent requests competing with a big deadline this week">
+            Competing urgent requests
+          </button>
+          <button type="button" class="chip" data-prompt="I need to have a difficult conversation with a colleague who missed a handover">
+            Difficult handover conversation
+          </button>
+          <button type="button" class="chip" data-prompt="I'm taking on a new project and want to set it up properly from day one">
+            Starting a new project
+          </button>
+          <button type="button" class="chip" data-prompt="I've been running back-to-back all week and feel burned out">
+            Back-to-back burnout
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div id="status-banner" class="status-banner is-hidden" role="status" aria-live="polite"></div>
+
+    <section id="results-section" class="results-section is-hidden" aria-labelledby="results-heading">
+      <div class="results-bar">
+        <div class="results-meta">
+          <span id="engine-badge" class="engine-badge"></span>
+          <span id="progress-badge" class="progress-badge">0 / 7 ticked</span>
+        </div>
+        <div class="results-actions">
+          <button type="button" id="copy-btn" class="secondary-btn">
+            <span aria-hidden="true">⧉</span> <span id="copy-btn-text">Copy 7-Step Plan</span>
+          </button>
+          <button type="button" id="reset-btn" class="secondary-btn">
+            <span aria-hidden="true">↺</span> New Question
+          </button>
+        </div>
+      </div>
+
+      <div class="situation-banner">
+        <h2 id="results-heading" class="situation-title"></h2>
+        <p id="situation-summary" class="situation-summary"></p>
+      </div>
+
+      <section class="visuals-section" aria-labelledby="visuals-heading">
+        <div class="section-head">
+          <h3 id="visuals-heading">Visual Concept Guides</h3>
+          <p class="section-sub">New to the book? These three visual models show how your situation maps onto Covey's core ideas.</p>
+        </div>
+
+        <div id="continuum-mount" class="continuum-card"></div>
+
+        <div class="diagrams-grid">
+          <article class="diagram-card" aria-labelledby="matrix-title">
+            <div class="diagram-head">
+              <h4 id="matrix-title">Time Management Matrix <span class="tag-pill" id="quadrant-pill"></span></h4>
+              <p id="quadrant-reason" class="diagram-caption"></p>
+            </div>
+            <div id="matrix-mount" class="svg-mount"></div>
+          </article>
+
+          <article class="diagram-card" aria-labelledby="circles-title">
+            <div class="diagram-head">
+              <h4 id="circles-title">Circle of Influence vs Circle of Concern</h4>
+              <p class="diagram-caption">Proactive people spend their energy in the inner circle — the parts they can directly shape right now.</p>
+            </div>
+            <div id="circles-mount" class="svg-mount"></div>
+            <div id="circles-lists" class="circles-lists"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="plan-section" aria-labelledby="plan-heading">
+        <div class="section-head">
+          <h3 id="plan-heading">Your 7-Step Consideration Plan</h3>
+          <p class="section-sub">Tick off each step as you work through it. Habits 1–3 build personal clarity, 4–6 build strong collaboration, and 7 keeps your energy sustainable.</p>
+        </div>
+        <div id="plan-groups" class="plan-groups"></div>
+      </section>
+    </section>
+
+    <section class="primer-section" aria-labelledby="primer-heading">
+      <div class="section-head">
+        <h2 id="primer-heading">How the 7 Habits Fit Together</h2>
+        <p class="section-sub">A quick plain-language guide to the framework behind this tool.</p>
+      </div>
+      <div class="primer-grid">
+        <article class="primer-card">
+          <span class="primer-badge badge-teal">● Habits 1–3 · Private Victory</span>
+          <h3>Lead yourself first</h3>
+          <p>Before working with anyone else, clarify what sits inside your <strong>Circle of Influence</strong> (Habit 1), define the <strong>outcome</strong> you actually want (Habit 2), and protect <strong>Quadrant II</strong> — the important preparation that prevents last-minute crises (Habit 3).</p>
+        </article>
+        <article class="primer-card">
+          <span class="primer-badge badge-amber">▲ Habits 4–6 · Public Victory</span>
+          <h3>Work well with others</h3>
+          <p>Once your own thinking is clear, aim for solutions that genuinely serve both sides (<strong>Win-Win</strong>, Habit 4), listen deeply to understand constraints before proposing answers (<strong>Habit 5</strong>), and stay open to a <strong>Third Alternative</strong> better than either side's first idea (Habit 6).</p>
+        </article>
+        <article class="primer-card">
+          <span class="primer-badge badge-coral">◆ Habit 7 · Renewal</span>
+          <h3>Protect your capacity</h3>
+          <p><strong>Sharpen the Saw</strong> is about maintaining the balance between what you produce and your capacity to keep producing (P/PC Balance) — capturing follow-ups cleanly, leaving breathing room, and learning one thing for next time.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>Inspired by Stephen R. Covey's <em>The 7 Habits of Highly Effective People</em>. No sign-in, no tracking, no stored prompts.</p>
+      <a class="footer-home" href="https://home.proteastar.com/">proteastar.com</a>
+    </div>
+  </footer>
+
+  <script type="module" src="./js/app.js?v=1"></script>
+</body>
+</html>
