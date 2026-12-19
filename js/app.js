@@ -41,7 +41,7 @@ function setMode(nextMode) {
   els.modeLocal.classList.toggle("is-active", !isAi);
   els.modeLocal.setAttribute("aria-pressed", String(!isAi));
   els.modeHint.textContent = isAi
-    ? "Tailored AI plans via Cloudflare · falls back to Local Mode automatically"
+    ? "Tailored AI plans · falls back to Local Mode automatically"
     : "100% in-browser Covey logic · nothing leaves your device";
 }
 
@@ -280,7 +280,7 @@ async function handleSubmit() {
       const plan = generateLocalPlan(prompt);
       renderPlan(plan);
     } else {
-      showStatus("Mapping your 7-step plan with Cloudflare Workers AI…", { loading: true });
+      showStatus("Mapping your 7-step plan…", { loading: true });
       try {
         const aiPlan = await fetchAiPlan(prompt);
         hideStatus();
